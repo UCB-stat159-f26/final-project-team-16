@@ -97,8 +97,8 @@ Share of events in each hour of the day, 2021 to 2025. From [the clock notebook]
 ## Where to start
 
 - [Main report](main.ipynb): the full story, with the figures and tables from the analysis notebooks.
-- Analysis notebooks: one notebook per section, each listing the files it reads and writes.
-- Data: where each table comes from, how it was cleaned, and what each column means.
+- [Analysis notebooks](notebooks/01_data_overview.ipynb): one notebook per section, each listing the files it reads and writes.
+- [Data](data/README.md): where each table comes from, how it was cleaned, and what each column means.
 - [Contributions](contributions.ipynb): who did what, and what each of us learned.
 
 The code and data are on [GitHub](https://github.com/UCB-stat159-f26/final-project-team-16).
