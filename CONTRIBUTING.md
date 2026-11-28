@@ -25,6 +25,6 @@ Open a PR into main and complete the template. Use Refs #N for partial work and 
 | Minchee's PRs | John |
 | Winny's A1 trends | John |
 | Winny's A8 noise hotspots | Minchee |
-| Licenses, codebook and calendar dates | Winny checks licenses, reads the codebook and verifies calendar dates against the cited sources. For John's PRs, request Minchee's review as well. |
+| Licenses, codebook and calendar dates | Winny |
 
-The reviewer checks the issue criteria and reproduces a key result or verifies a source. Resolve comments, rerun the affected checks and merge after approval. Record remaining work in the issue. Keep the AI-use log current and write individual reflections in the contributor's own words.
+When a PR matches two rows, request both reviewers. The reviewer checks the issue criteria and reproduces a key result or verifies a source. For licenses, codebooks and calendar dates, Winny also checks the licenses, reads the codebook and verifies the dates against the cited sources. Resolve comments, rerun the affected checks and merge after approval. Record remaining work in the issue. Keep `ai-documentation.txt` current and write individual reflections in the contributor's own words.
