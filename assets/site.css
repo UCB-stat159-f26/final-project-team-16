@@ -1,13 +1,14 @@
-/* Custom style of the project website. The colors match bpdtools/plots.py,
-   so the figures sit on the same paper color as the page. */
+/* Custom stylesheet for the project website. The palette matches
+   bpdtools/plots.py so figures sit on the same warm paper tone as the page. */
 
-/* Serif font for headings, from Google Fonts */
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
+/* Open-source serif, humanist sans, and monospace fonts from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400..600&family=JetBrains+Mono:ital,wght@0,400..600;1,400..600&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap");
 
-/* Color tokens for light mode */
+/* Color and typography tokens for light mode */
 :root {
   --page: #faf9f5;
   --surface: #ffffff;
+  --surface-subtle: #f5f4ed;
   --ink: #141413;
   --ink2: #30302e;
   --muted: #5e5d59;
@@ -15,14 +16,20 @@
   --axis: #b0aea5;
   --soft: #f0eee6;
   --accent: #d97757;
-  /* Serif for headings and big numbers; body text keeps the theme font */
-  --serif: "Newsreader", ui-serif, Georgia, serif;
+  --measure: 660px;
+
+  /* Serif for headings and headline figures; sans for prose and navigation;
+     mono for code and tabular output */
+  --serif: "Literata", ui-serif, Georgia, serif;
+  --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Color tokens for dark mode; the theme sets the .dark class on <html> */
+/* Color tokens for dark mode; the theme toggles the .dark class on <html> */
 .dark {
   --page: #141413;
   --surface: #1f1e1d;
+  --surface-subtle: #1a1918;
   --ink: #faf9f5;
   --ink2: #c9c7bf;
   --muted: #87867f;
@@ -31,7 +38,7 @@
   --soft: #262624;
 }
 
-/* Point the theme colors at the tokens above, in both modes */
+/* Map MyST theme variables to the palette tokens in both light and dark modes */
 :root,
 .dark {
   --myst-color-bg: var(--page);
@@ -54,9 +61,15 @@
   --myst-color-focus-ring: var(--accent);
 }
 
+/* Base page ground, typography defaults, and OpenType lining numerals */
 body {
   background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "liga" 1, "lnum" 1, "pnum" 1;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* Top bar: page color, a hairline under it, no shadow */
@@ -348,16 +361,14 @@ p.small {
   margin: 8px 0 4px;
 }
 
-/* Serif headings: page title, section headings, big numbers, card titles */
+/* Serif headings and display numbers, calibrated at opsz 18 so Literata stays
+   sturdy and warm at large sizes */
 .myst-fm-block-title,
 article.content h2,
 article.content h3,
 .glance .tile p:first-child,
 .parts .myst-card-title {
   font-family: var(--serif);
-  /* Digits of equal height, so big numbers line up */
+  font-variation-settings: "opsz" 18;
   font-variant-numeric: lining-nums;
-}
-.parts .myst-card-title::before {
-  font-family: ui-sans-serif, system-ui, sans-serif;
 }
