@@ -72,6 +72,34 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Thin terracotta reading progress bar at the top of the viewport (CSS-only) */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes reading-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
 /* Top bar: page color with a subtle hairline instead of a drop shadow */
 .myst-top-nav {
   background: color-mix(in srgb, var(--page) 90%, transparent) !important;
@@ -121,9 +149,18 @@ body {
   text-align: center;
 }
 
-/* Right outline: a plain "Contents" label and gray entries */
+/* Right page outline: quiet entries that dim non-hovered siblings on hover */
 nav[aria-label="Document Outline"] {
+  font-family: var(--sans);
   color: var(--muted);
+  font-size: 14px;
+}
+nav[aria-label="Document Outline"] a {
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+nav[aria-label="Document Outline"]:has(a:is(:hover, :focus-visible))
+  a:not(:hover, :focus-visible) {
+  opacity: 0.42;
 }
 
 /* Title block: medium-weight serif heading, balanced wrap, muted authors */
@@ -150,6 +187,25 @@ nav[aria-label="Document Outline"] {
   font-weight: 400 !important;
   font-size: 15px;
   color: var(--muted);
+}
+/* Author detail popover: opaque warm surface above body text with a fine border */
+.myst-fm-author-popover-content {
+  font-family: var(--sans);
+  background: var(--surface) !important;
+  opacity: 1 !important;
+  z-index: 50 !important;
+  border: 1px solid var(--grid) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 20px rgba(20, 20, 19, 0.08) !important;
+}
+.myst-fm-author-popover-content a {
+  color: var(--ink) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--axis);
+  text-underline-offset: 3px;
+}
+.myst-fm-author-popover-content a:hover {
+  text-decoration-color: var(--ink);
 }
 
 /* Body prose: generous reading size, calm 1.62 leading, 660px measure while
@@ -433,20 +489,33 @@ article.content details.myst-dropdown .myst-dropdown-header-title {
   color: inherit;
 }
 
-/* Previous and next links at the bottom of each page */
+/* Previous and next page footer links */
 .myst-footer-link {
   border-color: var(--grid) !important;
   border-radius: 12px !important;
   box-shadow: none !important;
+  transition: border-color 0.18s ease;
 }
 .myst-footer-link:hover {
   border-color: var(--axis) !important;
 }
+/* Replace duplicate project title on the previous-link-to-home group label */
+.myst-footer-link-prev[href="/"] .myst-footer-link-group,
+.myst-footer-link-prev[href$="/final-project-team-16/"] .myst-footer-link-group {
+  font-size: 0;
+}
+.myst-footer-link-prev[href="/"] .myst-footer-link-group::before,
+.myst-footer-link-prev[href$="/final-project-team-16/"] .myst-footer-link-group::before {
+  content: "Home";
+  font-size: 12px;
+  line-height: 1.4;
+}
 
-/* ---- Home page parts ---- */
+/* ---- Home page layout parts ---- */
 
-/* Facts in the right margin: a small gray label over each value */
+/* Facts in the right margin: muted uppercase-style small label over each value */
 .myst-aside.meta {
+  font-family: var(--sans);
   font-size: 15px;
   line-height: 1.45;
   color: var(--ink);
@@ -464,16 +533,21 @@ article.content details.myst-dropdown .myst-dropdown-header-title {
 }
 .myst-aside.meta img {
   margin: 4px 0 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
 }
 
-/* Opening paragraph in a larger size */
+/* Opening summary paragraph on the home page */
 .lead p {
-  font-size: 19px;
+  font-size: 19.5px;
   line-height: 1.6;
   color: var(--ink2);
+  max-width: var(--measure);
 }
 
-/* Row of four numbers split by hairlines; two per row on phones */
+/* Four headline counts separated by 1px hairlines; two columns on small screens */
 .glance {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -481,24 +555,26 @@ article.content details.myst-dropdown .myst-dropdown-header-title {
   background: var(--grid);
   border-top: 1px solid var(--grid);
   border-bottom: 1px solid var(--grid);
-  margin: 40px 0 10px;
+  margin: 40px 0 12px;
 }
 .glance .tile {
   background: var(--page);
   padding: 18px 16px 16px;
+  container-type: inline-size;
 }
 .glance .tile p {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--ink2);
 }
 .glance .tile p:first-child {
-  font-size: 32px;
+  font-size: min(32px, 19cqi);
   line-height: 1.15;
   color: var(--ink);
   margin-bottom: 10px;
   white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .glance .tile p:first-child strong {
   font-weight: 400;
@@ -514,7 +590,7 @@ p.small {
   color: var(--muted);
 }
 
-/* Cards for the four parts, numbered 01 to 04 */
+/* Overview cards for the four project parts, numbered 01 through 04 */
 .parts {
   counter-reset: part;
 }
@@ -530,7 +606,26 @@ p.small {
   border-color: var(--axis) !important;
 }
 .parts .myst-card-body {
-  padding: 18px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 22px 16px;
+}
+/* Subtle link cue at the bottom of each part card so clickability is clear */
+.parts .myst-card-body::after {
+  content: "Read \2192";
+  display: block;
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+.parts .myst-card:hover .myst-card-body::after {
+  color: var(--ink);
+  transform: translateX(2px);
 }
 .parts .myst-card-title {
   font-size: 19px;
@@ -542,8 +637,10 @@ p.small {
   counter-increment: part;
   content: counter(part, decimal-leading-zero);
   display: block;
-  font-size: 14px;
+  font-family: var(--mono);
+  font-size: 12.5px;
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
   margin-bottom: 6px;
 }
