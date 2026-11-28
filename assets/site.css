@@ -243,11 +243,15 @@ article.content nav a {
   text-decoration: none !important;
 }
 
-/* Tables: hairline rules, gray header, no zebra stripes */
+/* Markdown tables: hairline top/bottom rules, muted headers, no zebra striping */
 article.content table {
+  border-collapse: collapse;
   border-top: 1px solid var(--axis);
   border-bottom: 1px solid var(--axis);
+  font-family: var(--sans);
   font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 article.content th {
   color: var(--muted);
@@ -256,15 +260,94 @@ article.content th {
 article.content thead th {
   border-bottom: 1px solid var(--axis);
 }
-/* Less space between a heading and the table right under it */
+/* Keep tables close to the heading or prose line right above them */
 article.content div[aria-label="table content"] > table {
   margin-top: 12px;
 }
 article.content td,
 article.content th {
   border-bottom: 1px solid var(--grid);
-  padding: 8px 10px;
+  padding: 8px 12px;
   background: transparent;
+}
+
+/* Notebook pandas DataFrame outputs: override Jupyter zebra stripes, tight
+   line height, and right-aligned prose cells */
+article.content .jp-RenderedHTMLCommon table.dataframe,
+article.content table.dataframe {
+  width: 100%;
+  margin: 18px 0 28px !important;
+  border-collapse: collapse !important;
+  border: 0 !important;
+  border-top: 1px solid var(--axis) !important;
+  border-bottom: 1px solid var(--axis) !important;
+  font-family: var(--sans) !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: var(--ink2) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe thead,
+article.content table.dataframe thead {
+  border-bottom: 1px solid var(--axis) !important;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe tr,
+article.content .jp-RenderedHTMLCommon table.dataframe tbody tr:nth-child(odd),
+article.content .jp-RenderedHTMLCommon table.dataframe tbody tr:nth-child(even),
+article.content table.dataframe tr {
+  background: transparent !important;
+  border: 0 !important;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe tbody tr:hover,
+article.content table.dataframe tbody tr:hover {
+  background: var(--soft) !important;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe th,
+article.content .jp-RenderedHTMLCommon table.dataframe td,
+article.content table.dataframe th,
+article.content table.dataframe td {
+  text-align: left !important;
+  vertical-align: top !important;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--grid) !important;
+  background: transparent !important;
+  color: var(--ink2) !important;
+  line-height: 1.5 !important;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe thead th,
+article.content table.dataframe thead th {
+  color: var(--muted) !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+}
+/* Collapse the extra blank subheader row when pandas names an index column */
+article.content .jp-RenderedHTMLCommon table.dataframe thead tr:first-child th,
+article.content table.dataframe thead tr:first-child th {
+  border-bottom: 0 !important;
+  padding-bottom: 4px !important;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe thead tr:last-child th,
+article.content table.dataframe thead tr:last-child th {
+  border-bottom: 1px solid var(--axis) !important;
+  padding-top: 4px !important;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe tbody th,
+article.content table.dataframe tbody th {
+  color: var(--ink) !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+}
+article.content .jp-RenderedHTMLCommon table.dataframe tbody tr:last-child th,
+article.content .jp-RenderedHTMLCommon table.dataframe tbody tr:last-child td,
+article.content table.dataframe tbody tr:last-child th,
+article.content table.dataframe tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+/* Prevent awkward mid-date breaks in trailing date/numeric columns */
+article.content .jp-RenderedHTMLCommon table.dataframe tbody td:last-child,
+article.content table.dataframe tbody td:last-child {
+  white-space: nowrap;
 }
 
 /* Figures: a bordered card in the paper color of the PNG files. The card
