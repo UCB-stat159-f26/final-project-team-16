@@ -156,6 +156,11 @@ body {
     font-family: var(--sans);
     font-size: var(--prose-size);
   }
+  /* Wider gap between the sidebar and the text on wide screens: it grows from
+     the theme gap at 1280px to about 84px at 1560px and wider */
+  .myst-primary-sidebar-pointer {
+    padding-right: clamp(0px, calc((100vw - 1280px) / 5), 56px);
+  }
   /* Keep the course line on one line in the narrower sidebar */
   .myst-primary-sidebar-footer {
     white-space: nowrap;
