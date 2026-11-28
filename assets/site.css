@@ -350,39 +350,87 @@ article.content table.dataframe tbody td:last-child {
   white-space: nowrap;
 }
 
-/* Figures: a bordered card in the paper color of the PNG files. The card
-   keeps that color in dark mode too, so the figures never sit on black. */
+/* Figures and notebook output plots: warm paper card with a fine hairline border.
+   The #faf9f5 surface stays fixed in dark mode so PNG plots match their paper. */
 article.content figure {
   background: #faf9f5;
   border: 1px solid var(--grid);
   border-radius: 12px;
-  padding: 20px 20px 12px;
+  padding: 20px 20px 14px;
+  margin: 28px 0 24px;
 }
 article.content figure figcaption,
 article.content figure figcaption * {
   color: #5e5d59;
-  font-size: 15px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+article.content .myst-jp-nb-block > img,
+article.content .myst-jp-nb-block .overflow-y-visible img,
+article.content .jp-OutputArea img {
+  display: block;
+  background: #faf9f5;
+  border: 1px solid var(--grid);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 24px 0;
+  box-sizing: border-box;
 }
 
-/* Code cells: a soft panel with a thin rule in place of the blue bar */
+/* Code cells: uniform hairline frame, crisp monospace, generous line spacing */
 article.content .myst-code {
-  border-color: var(--grid) !important;
-  border-left-color: var(--axis) !important;
-  border-radius: 8px;
+  border: 1px solid var(--grid) !important;
+  border-radius: 10px !important;
   box-shadow: none !important;
   overflow: hidden;
   background: var(--surface);
+  margin: 24px 0;
 }
-article.content .myst-code pre {
+article.content .myst-code pre,
+article.content .myst-code code {
   background: transparent !important;
+  font-family: var(--mono) !important;
+  font-size: 13.75px !important;
+  line-height: 1.62 !important;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
 }
 
-/* Inline code: ink text on a soft chip in place of the pink default */
+/* Inline code: subtle warm chip with a fine border and clean monospace */
 article.content :not(pre) > code {
-  color: var(--ink2);
-  background: var(--soft);
+  font-family: var(--mono);
+  font-size: 0.84em;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border: 1px solid var(--grid);
   border-radius: 4px;
-  padding: 1px 5px;
+  padding: 0.1em 0.38em;
+}
+
+/* Collapsible code dropdowns (from hide-input cell tags): flat, quiet bar */
+article.content details.myst-dropdown {
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  box-shadow: none !important;
+  margin: 16px 0 8px;
+}
+article.content details.myst-dropdown > summary.myst-dropdown-header {
+  background: transparent !important;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 6px 12px;
+  min-height: 0;
+}
+article.content details.myst-dropdown > summary.myst-dropdown-header:hover {
+  color: var(--ink);
+}
+article.content details.myst-dropdown .myst-dropdown-header-title {
+  color: inherit;
 }
 
 /* Previous and next links at the bottom of each page */
