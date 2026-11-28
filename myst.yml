@@ -5,10 +5,20 @@ project:
   id: 31887556-6423-43d2-971b-1c96eb92a448
   title: The rhythm of a college town
   description: When and where do problems arise in Berkeley, and does police enforcement follow them? A STAT 159 project with Berkeley Police Department open data.
+  # Project authors with university email and GitHub profile for the author cards
   authors:
     - name: Minchee Yang
+      corresponding: false
+      email: myang49@berkeley.edu
+      github: minqiyang
     - name: John Hu
+      corresponding: false
+      email: john_0807@berkeley.edu
+      github: JohnHuWei
     - name: Winny Wen
+      corresponding: false
+      email: jywen@berkeley.edu
+      github: WinnyjingyingWen
   github: https://github.com/UCB-stat159-f26/final-project-team-16
   # Code is MIT; the report text and figures are CC BY 4.0 (see LICENSE).
   license:
