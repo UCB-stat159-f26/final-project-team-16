@@ -1,0 +1,139 @@
+AI Usage Documentation: final-project-team-16
+=============================================
+
+1. AI Tool and Model Versions
+-----------------------------
+Tools:    ChatGPT Extension for VS Code, Claude Code
+Models:   ChatGPT-6.1 Sol, ChatGPT-6 Astra (OpenAI);
+          Claude Opus 5.5, Claude Fable 5.2 (Anthropic)
+
+
+2. Scope of AI Use
+------------------
+AI assistance was limited to five areas:
+
+  Area                                       Files
+  -----------------------------------------  -----------------------------------------
+  A. Timezone parsing and data checks        bpdtools/timeparts.py
+                                             bpdtools/calls.py
+                                             bpdtools/load.py
+  B. MyST site styling and layout            myst.yml
+                                             assets/site.css
+                                             index.md
+  C. Plot formatting and visual polish       bpdtools/plots.py
+                                             notebooks/03_clock.ipynb
+                                             notebooks/04_calendar.ipynb
+                                             notebooks/05_noise_hotspots.ipynb
+  D. Workflow automation and build config    Makefile
+                                             .github/workflows/tests.yml
+                                             .github/workflows/deploy.yml
+  E. Code polishing, docstrings, and tests   bpdtools/*.py
+                                             tests/*.py
+
+
+3. Prompts and Outputs
+----------------------
+
+[A] Timezone Parsing and Data Checks
+
+Prompt:
+  "Our Calls for Service CSV has local timestamps with explicit offsets
+  (-08:00 and -07:00) and some empty values, while another table stores UTC.
+  How should we parse both in pandas so every hour-of-day and day-of-week
+  calculation stays accurate in America/Los_Angeles across daylight saving
+  time transitions?"
+
+Output:
+  Guidance on parsing offset-aware strings with `pd.to_datetime(..., utc=True)`
+  followed by `.dt.tz_convert("America/Los_Angeles")` instead of subtracting
+  a fixed hour offset, along with checks for missing timestamps and duplicate
+  record IDs.
+
+Our verification:
+  We tested the parsing helpers on sample dates around spring-forward and
+  fall-back transitions and confirmed that record counts matched the raw
+  CSVs after deduplicating stops by `LEA_Record_ID` and crime cases by
+  `Case_Number`.
+
+
+[B] MyST Site Styling and Layout
+
+Prompt:
+  "We are building a MyST site for our final report and want to customize
+  the page background color, typography spacing, and sidebar styling. How do
+  we attach a custom CSS stylesheet in myst.yml and override the default
+  theme background without breaking dark mode or narrow screens?"
+
+Output:
+  Instructions for linking `assets/site.css` in `myst.yml`, plus CSS rules
+  for the page background, content container width, table readability, and
+  figure captions.
+
+Our verification:
+  We rebuilt the site locally with `myst build --html` and inspected the
+  rendered pages in the browser on desktop and narrow viewports. We tuned
+  the colors and spacing ourselves so the text and figures remained clear.
+
+
+[C] Plot Formatting and Visual Polish
+
+Prompt:
+  "Here is our matplotlib helper in bpdtools/plots.py. Suggest clean
+  formatting defaults for shared figures: a consistent color palette,
+  readable axis tick labels, subtle gridlines, and legend placement that
+  does not overlap plotted series."
+
+Output:
+  Updated matplotlib helper settings, including a shared color palette,
+  cleaner spine visibility, light gridlines, and legend placement outside
+  or above crowded panels.
+
+Our verification:
+  We reran the analysis notebooks and inspected every saved figure in
+  `figures/` to verify that all plotted values came directly from our
+  computed CSV tables in `results/` and that no labels were clipped.
+
+
+[D] Workflow Automation and Build Config
+
+Prompt:
+  "How should we structure Makefile targets and GitHub Actions workflows so
+  that linting, pytest, notebook execution, and the MyST HTML deployment
+  run reliably from the repository root?"
+
+Output:
+  Suggestions for organizing phony targets in `Makefile` and structuring
+  the conda environment setup and build steps in `.github/workflows/tests.yml`
+  and `.github/workflows/deploy.yml`.
+
+Our verification:
+  We ran `make lint`, `make test`, and `make all` locally and checked each
+  GitHub Actions run on our pull requests to confirm the checks and site
+  deployment succeeded without manual steps.
+
+
+[E] Code Polishing, Docstrings, and Tests
+
+Prompt:
+  "Clean up this helper module, add concise NumPy-style docstrings and short
+  inline comments, and suggest small synthetic edge cases we should add to
+  our pytest suite. Do not change the underlying logic or output."
+
+Output:
+  Clearer variable names, NumPy-style docstrings for helper and test
+  functions, brief comments explaining filters and timezone steps, and
+  suggestions for unit tests covering empty inputs, duplicate IDs, and
+  daylight saving time boundaries.
+
+Our verification:
+  After each edit we ran `make lint`, `make test`, and `make all` and
+  confirmed that all unit tests passed and that the tables in `results/`
+  and figures in `figures/` were unchanged.
+
+
+4. Responsibility
+-----------------
+All three team members reviewed and tested all AI-assisted code, styling,
+tests, and configuration before committing them. We are fully responsible
+for all code, figures, site configuration, and written content in this
+repository.
