@@ -17,6 +17,7 @@
   --soft: #f0eee6;
   --accent: #d97757;
   --measure: 660px;
+  --prose-size: 18.5px;
 
   /* Serif for headings and headline figures; sans for prose and navigation;
      mono for code and tabular output */
@@ -148,6 +149,23 @@ body {
   font-size: 13px;
   text-align: center;
 }
+/* The theme sizes its grid columns in ch, so the sidebar grid gets the same
+   font as the article; otherwise the body column starts under the sidebar */
+@media (min-width: 1280px) {
+  .myst-primary-sidebar {
+    font-family: var(--sans);
+    font-size: var(--prose-size);
+  }
+  /* Wider gap between the sidebar and the text on wide screens: it grows from
+     the theme gap at 1280px to about 84px at 1560px and wider */
+  .myst-primary-sidebar-pointer {
+    padding-right: clamp(0px, calc((100vw - 1280px) / 5), 56px);
+  }
+  /* Keep the course line on one line in the narrower sidebar */
+  .myst-primary-sidebar-footer {
+    white-space: nowrap;
+  }
+}
 
 /* Right page outline: quiet entries that dim non-hovered siblings on hover */
 nav[aria-label="Document Outline"] {
@@ -212,7 +230,7 @@ nav[aria-label="Document Outline"]:has(a:is(:hover, :focus-visible))
    allowing figures, code cells, and wide tables to use the full column */
 article.content {
   font-family: var(--sans);
-  font-size: 18.5px;
+  font-size: var(--prose-size);
   line-height: 1.62;
   color: var(--ink2);
 }
