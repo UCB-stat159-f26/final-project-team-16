@@ -68,6 +68,7 @@ final-project-team-16/
 ├── README.md                 # this file
 ├── main.ipynb                # main report: shows saved figures and tables, no computation
 ├── contributions.ipynb       # what each member did, and personal reflections
+├── ai-documentation.txt      # how the team used AI in this project
 ├── index.md                  # home page of the website
 ├── notebooks/                # analysis notebooks, run in name order
 │   ├── 01_data_overview.ipynb     # what the four tables hold and their limits
